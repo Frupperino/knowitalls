@@ -1092,7 +1092,7 @@ const BANK = RAW.trim().split('\n').map(l=>{
 
 // pts = råa dokument i points (svar i pågående runda + bonus), rounds = sammanslagna rundor,
 // all = båda i samma form {player, pts, right, day, roundId, kind}, det som topplistan räknar på
-const S = {db:null, me:null, players:{}, live:null, pts:[], pmap:{}, rounds:{}, all:[], custom:[], used:[], tab:'play',
+const S = {db:null, me:null, players:{}, live:null, pts:[], pmap:{}, rounds:{}, all:[], custom:[], used:{}, tab:'play',
   setup:{cat:'X',n:10,dur:20}, emoji:EMOJI[0], seenKey:null, seenAt:0, timeoutKey:null, revealSent:null,
   confirm:null, loaded:{}, stale:false, readonly:false, noDb:false};
 
@@ -1170,8 +1170,7 @@ const levelChips = () => `<div class="label">Frågor</div><div class="chips">
   <button class="chip" data-act="level" data-v="1" aria-pressed="${!!S.kidSel}">Barn (lättare frågor)</button></div>`;
 
 function viewLobby(){
-  const used=new Set(S.used);
-  const chip=(k)=>{const pool=poolFor(k).filter(q=>q.d>=2);const left=pool.filter(q=>!used.has(q.id)).length;
+  const chip=(k)=>{const pool=poolFor(k).filter(q=>q.d>=2);const left=pool.filter(q=>!(q.id in S.used)).length;
     return `<button class="chip" data-act="cat" data-v="${k}" aria-pressed="${S.setup.cat===k}">${CATS[k]} <small>${left}</small></button>`};
   const opt=(f,v,l)=>`<button class="chip" data-act="set" data-f="${f}" data-v="${v}" aria-pressed="${S.setup[f]===v}">${l}</button>`;
   const tonight=dayKey(Date.now());
@@ -1437,12 +1436,31 @@ function poolFor(cat){
   return BANK.filter(q=>q.cat===cat);
 }
 
-// Plockar n frågor i prioritetsordning [filter, max], helst sådana som inte körts än veckan
+// S.used = {fråge-id: dayKey när den senast kördes}. Poster äldre än USED_DAYS rensas när dokumentet skrivs
+const USED_DAYS=60;
+function pruneUsed(map){
+  const cut=dayKey(Date.now()-USED_DAYS*864e5),out={};
+  for(const id in map)if(map[id]>=cut)out[id]=map[id];
+  return out;
+}
+// Gamla formatet {ids:[...]} saknar datum: posterna får senaste rundans kväll (eller idag) så de inte körs om direkt
+function readUsed(v){
+  const out={},last=v.last&&typeof v.last==='object'?v.last:{};
+  if(Array.isArray(v.ids)&&v.ids.length){
+    const days=Object.values(S.rounds).map(r=>r.day).filter(Boolean).sort(),fb=days[days.length-1]||dayKey(Date.now());
+    for(const id of v.ids)out[id]=fb;
+  }
+  for(const id in last)if(typeof last[id]==='string')out[id]=last[id];
+  return out;
+}
+// Plockar n frågor i prioritetsordning [filter, max]: först sådana som inte körts på USED_DAYS dagar,
+// sedan, när de är slut, de som körts för längst sedan
 function pickQs(pool,n,want){
-  const used=new Set(S.used),out=[],ids=new Set();
-  const add=(list,max)=>{for(const q of shuffle(list)){if(out.length>=n||max<=0)break;if(ids.has(q.id))continue;out.push(q);ids.add(q.id);max--}};
-  for(const [f,max] of want)add(pool.filter(q=>f(q)&&!used.has(q.id)),max);
-  for(const [f] of want)add(pool.filter(f),n);
+  const used=S.used,out=[],ids=new Set();
+  const add=(list,max)=>{for(const q of list){if(out.length>=n||max<=0)break;if(ids.has(q.id))continue;out.push(q);ids.add(q.id);max--}};
+  const day=q=>used[q.id]||'',oldest=list=>shuffle(list).sort((a,b)=>day(a)<day(b)?-1:day(a)>day(b)?1:0);
+  for(const [f,max] of want)add(shuffle(pool.filter(q=>f(q)&&!(q.id in used))),max);
+  for(const [f] of want)add(oldest(pool.filter(f)),n);
   return shuffle(out);
 }
 // Firestore tar inte emot undefined, så bara de fält som frågetypen har kopieras
@@ -1469,7 +1487,8 @@ async function startRound(){
   // Slå ihop svar som blivit kvar från rundor som aldrig avslutades
   for(const rid of new Set(S.pts.filter(p=>p.kind==='quiz').map(p=>p.roundId)))addRoundSummary(batch,rid);
   batch.set(S.db.doc('game/live'),{status:'question',roundId:'r'+Date.now().toString(36),cat,qs,idx:0,qStart:Date.now(),dur,host:S.me,day:dayKey(Date.now())});
-  batch.set(S.db.doc('game/used'),{ids:[...new Set([...S.used,...pick.map(q=>q.id)])]});
+  const last={...S.used},today=dayKey(Date.now());pick.forEach(q=>last[q.id]=today);
+  batch.set(S.db.doc('game/used'),{last:pruneUsed(last)});
   await write(()=>batch.commit());
 }
 
@@ -1623,9 +1642,10 @@ async function init(){
   const fail=()=>{clearTimeout(staleT);S.stale=true;render()};
   db.collection('players').onSnapshot(s=>{S.players=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));seen('players',s);render()},fail);
   db.collection('game').onSnapshot(s=>{
-    S.live=null;S.used=[];S.rounds={};
-    S.adminHash=null;
-    for(const d of s.docs){const v=d.data();if(d.id==='live')S.live=v;else if(d.id==='used')S.used=v.ids||[];else if(d.id==='admin')S.adminHash=v.pin||null;else if(v.type==='round')S.rounds[d.id]=v}
+    S.live=null;S.used={};S.rounds={};
+    S.adminHash=null;let usedDoc=null;
+    for(const d of s.docs){const v=d.data();if(d.id==='live')S.live=v;else if(d.id==='used')usedDoc=v;else if(d.id==='admin')S.adminHash=v.pin||null;else if(v.type==='round')S.rounds[d.id]=v}
+    if(usedDoc)S.used=readUsed(usedDoc);
     rebuild();seen('game',s);onLive();render()},fail);
   db.collection('points').onSnapshot(s=>{S.pts=s.docs.map(d=>({...d.data(),_id:d.id}));S.pmap={};for(const p of S.pts)if(p.kind==='quiz')S.pmap[qKey(p.roundId,p.idx,p.player)]=p;rebuild();seen('points',s);render()},fail);
   db.collection('custom').onSnapshot(s=>{S.custom=s.docs.map(d=>({...d.data(),_id:d.id}));seen('custom',s);render()},fail);
