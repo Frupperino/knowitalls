@@ -1587,16 +1587,21 @@ document.addEventListener('click',async e=>{
   if(act.startsWith('admin')){adminAct(act,b);return}
 });
 
-// Fotot krymps till max 900 px och ca 130 kB så att det ryms i ett Firestore-dokument
+// Fotot krymps till max 900 px och under 180 000 tecken. firestore.rules nekar bilder över 200 000
 async function shrink(file){
   const url=URL.createObjectURL(file),img=new Image();
   try{await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=url})}finally{URL.revokeObjectURL(url)}
-  const s=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
-  c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
-  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  let q=0.72,d=c.toDataURL('image/jpeg',q);
-  while(d.length>180000&&q>0.3){q-=0.1;d=c.toDataURL('image/jpeg',q)}
-  return d;
+  let max=900,d='';
+  while(max>=200){
+    const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    let q=0.72;d=c.toDataURL('image/jpeg',q);
+    while(d.length>180000&&q>0.3){q-=0.1;d=c.toDataURL('image/jpeg',q)}
+    if(d.length<=180000)return d;
+    max-=200;
+  }
+  throw new Error('Bilden blev för stor');
 }
 document.addEventListener('change',async e=>{
   if(e.target.id!=='cf'||!e.target.files||!e.target.files[0])return;
