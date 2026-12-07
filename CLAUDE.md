@@ -1,5 +1,7 @@
 # KnowItAlls
 
+Läs STATUS.md först och uppdatera den när en uppgift är klar.
+
 Familjefrågesport för telefonen (webbapp, läggs till på hemskärmen). Poäng sparas i Firebase Firestore.
 
 - `index.html` – hela spelet: frågebank (`RAW`), vyer och logik. Inget byggsteg.
