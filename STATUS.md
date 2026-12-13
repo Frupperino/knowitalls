@@ -41,9 +41,9 @@ Pushat till GitHub main som `24cb6d6` (vanlig push) och finns i `sammanslagning`
 - På GitHub main är `firestore.rules` fortfarande den gamla filen med datumgräns tills `sammanslagning` pushas. Filen påverkar inget, det är konsolen som gäller.
 - Den gamla familjeappens samlingar (`points`, `custom`, `game/live` med flera) är stängda av de publicerade reglerna.
 
-## Nästa steg
+## Steg C klart 2026-12-13
 
-1. **C) Pusha** `sammanslagning` till GitHub main: `git push origin sammanslagning:main` (vanlig push, ingen tvång). Inget behöver publiceras i Firebase igen.
+`sammanslagning` är pushad till GitHub main som `8498705` (vanlig push, ingen tvång) och syns på https://frupperino.github.io/knowitalls/. Fortsätt jobba på `sammanslagning` (eller en ny gren från `origin/main`), inte på lokala `main`.
 
 ## Kända problem
 - Utan inloggning kan den som känner en rumskod ändra poäng i just det rummet. Gäller alla regelversioner.
