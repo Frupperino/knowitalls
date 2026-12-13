@@ -3,8 +3,6 @@
   <rect width="900" height="520" rx="28" fill="#f6efe3"/>
   <rect x="28" y="28" width="410" height="464" rx="22" fill="#fffdf8" stroke="#e4d5bf"/>
   <rect x="462" y="28" width="410" height="464" rx="22" fill="#fffdf8" stroke="#e4d5bf"/>
-  <text x="233" y="78" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#8a5a10">FÖRVÄNTAN</text>
-  <text x="667" y="78" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#9f2218">VERKLIGHET</text>
   <ellipse cx="233" cy="250" rx="92" ry="28" fill="#e7c27a"/>
   <ellipse cx="233" cy="232" rx="84" ry="26" fill="#f0d48a"/>
   <ellipse cx="233" cy="214" rx="76" ry="24" fill="#f6e2a8"/>

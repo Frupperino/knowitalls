@@ -277,7 +277,7 @@
       ["Rätt ordning", "Tryck i den ordning sakerna ska ligga, eller dra dem till en plats. Varje sak på rätt plats ger 250 poäng. Alla fyra ger 1 000. Ångra tömmer den sista fyllda platsen."],
       ["Udda fågeln", "Tre hör ihop på ett sätt som inte sägs högt. Välj den som bryter mönstret. Kopplingen visas när du har låst svaret."],
       ["Sant eller bluff?", "Ett påstående som antingen är sant eller för snyggt för att vara sant. Efteråt kommer en mening om varför."],
-      ["Satsa", "På udda fågeln, sant eller bluff och bildfrågor väljer du insats innan du låser. Försiktig ger 400, Kaxig ger 800. All-in ger 1 200, men kostar 300 om du har fel. Poängen kan inte gå under noll."],
+      ["Satsa", "På udda fågeln, sant eller bluff och bildfrågor väljer du insats innan du låser. Försiktig ger 400 och kostar inget om du har fel. Kaxig ger 800 men kostar 200 vid fel. All-in ger 1 200 men kostar 500 vid fel. Poängen kan inte gå under noll."],
       ["Svit", "Håller du i gång sviten ger den tredje träffen ×1,5 och varje träff därefter ×2. En träff är ett rätt svar, eller minst 500 poäng på en glidare eller en ordning. En miss nollar sviten. I sällskap har var och en sin egen."],
       ["Bild och klipp", "En stillbild eller ett kort, tyst klipp. Det spelas upp direkt i sidan, och Spela igen startar om. Satsa och välj vad du tror att du ser."],
       ["Solo och sällskap", "Solo är fem, tio eller femton frågor. Rekordet sparas för en blandad tiorunda, i den här telefonen. I sällskap lägger ni till så många spelare ni är och väljer en, två eller tre frågor var. Spela ihop ger ett rum och en länk, så var och en svarar på sin egen telefon eller dator."],
@@ -421,7 +421,8 @@ function keysHint(q) {
   function wagerBar() {
     return '<div class="wagers" role="group" aria-label="Insats">' + Object.keys(KIA.WAGERS).map((k) => {
       const w = KIA.WAGERS[k];
-      const sub = w.lose ? "fel " + KIA.fmtInt(w.lose) : KIA.fmtInt(w.win) + " p";
+      // Visa både vinst och vad fel kostar, så att valet går att jämföra
+      const sub = "+" + KIA.fmtInt(w.win) + "<br>" + (w.lose ? "fel " + KIA.fmtInt(w.lose) : "fel 0");
       return '<button type="button" data-act="wager" data-v="' + k + '" aria-pressed="' + (S.wager === k) + '"><b>' + esc(w.label) + "</b><small>" + sub + "</small></button>";
     }).join("") + "</div>";
   }

@@ -776,7 +776,7 @@ window.KIA_QUESTIONS = [
   {
     id: "med-forvantan", cat: "film", type: "media",
     q: "Vad kallas det här upplägget?",
-    media: { kind: "image", src: "media/forvantan.svg", alt: "Två rutor: en prydlig pannkakshög märkt förväntan och en rykande kolbit märkt verklighet.", credit: "Egen teckning för KnowItAlls." },
+    media: { kind: "image", src: "media/forvantan.svg", alt: "Två rutor: en prydlig pannkakshög och en rykande kolbit.", credit: "Egen teckning för KnowItAlls." },
     choices: [
       { id: "forv", label: "Förväntan mot verklighet" },
       { id: "tid", label: "En tidslinje" },

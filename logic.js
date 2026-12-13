@@ -20,8 +20,8 @@
 
   const WAGERS = {
     forsiktig: { label: "Försiktig", win: 400, lose: 0, hint: "tryggt" },
-    lagom: { label: "Kaxig", win: 800, lose: 0, hint: "standard" },
-    allin: { label: "All-in", win: 1200, lose: -300, hint: "fel kostar" },
+    lagom: { label: "Kaxig", win: 800, lose: -200, hint: "fel kostar lite" },
+    allin: { label: "All-in", win: 1200, lose: -500, hint: "fel kostar mycket" },
   };
 
   const RANKS = [

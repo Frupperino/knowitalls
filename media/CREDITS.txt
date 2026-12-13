@@ -10,8 +10,8 @@ utom moon-loopen som inte används. Källfiler:
 - orlok-trappa.mp4 och orlok-trappa.webp — bildruta ur samma film, trappan. Public domain.
 - lumiere.webp — L'Arrivée d'un train en gare de La Ciotat, bröderna Lumière, 1896. Public domain.
 - kiss.mp4 och kiss.webp — The Kiss, William Heise, 1896, med May Irwin och John C. Rice. Public domain.
-- bauer.webp — John Bauer, prinsessan och trollen, ur Bland tomtar och troll. Public domain.
-- tomte.webp — Jenny Nyström, julkort. Public domain.
-- forvantan.svg — egen teckning för KnowItAlls.
+- bauer.webp — John Bauer, prinsessan och trollen, ur Bland tomtar och troll. Public domain. Beskuren upptill så att signaturen inte avslöjar svaret.
+- tomte.webp — Jenny Nyström, julkort. Public domain. Beskuren nedtill så att signaturen inte avslöjar svaret.
+- forvantan.svg — egen teckning för KnowItAlls, utan rubriker så att svaret inte står i bilden.
 
 Inga heta länkar. Filerna ligger i repot och spelas upp från samma sajt.
