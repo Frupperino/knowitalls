@@ -8,9 +8,9 @@ Läs STATUS.md först och uppdatera den när en uppgift är klar.
 
 GitHub och den lokala mappen har gått isär sedan 1 november 2026 (`d4f97e8`).
 
-| | GitHub `Frupperino/knowitalls` (main `cc308c5`) | Lokalt `Grottan\fjallkampen` (main `458023c`) |
+| | GitHub `Frupperino/knowitalls` (main `24cb6d6`) | Lokalt `Grottan\fjallkampen` (main) |
 |---|---|---|
-| Senaste ändring | 2026-11-26: PR #1 och #2 sammanslagna | Commits som inte finns på GitHub: `1b3fa58`, `5fafdd2` (16 nov), `458023c` (7 dec, bara STATUS-raden i CLAUDE.md) och STATUS.md-commits från 13 dec |
+| Senaste ändring | 2026-12-13: insatser med minus och bilder som inte avslöjar svaret (`24cb6d6`, se nedan) | Commits som inte finns på GitHub: `1b3fa58`, `5fafdd2` (16 nov), `458023c` (7 dec, bara STATUS-raden i CLAUDE.md) och STATUS.md-commits från 13 dec |
 | Vad det är | Statisk frågesport på GitHub Pages: solo och sällskap utan tak på fyra spelare, nya frågetyper, bild- och klippfrågor i `media/`, rum med inbjudningslänk (`online.js`) | Gamla familjefrågesporten med Firebase: barnläge, admin med PIN, "Leden mot toppen" |
 | Firestore-regler i repot | Med datumgräns 15 december 2026, helt öppet fram till dess (även radering). Inte längre publicerade | Utan datumgräns, men skrivna för den gamla appens fält. Stoppar rummen i nya appen |
 
@@ -18,7 +18,15 @@ Ingen av filerna `firestore.rules` i repona är de publicerade reglerna. De publ
 
 `STATUS.md` är committad lokalt sedan 13 december (inte pushad).
 
-**En vanlig `git push` från `fjallkampen` kommer att nekas, eftersom historiken har gått isär. Pusha inte med tvång (`--force`).**
+**En vanlig `git push` av lokala main kommer att nekas, eftersom historiken har gått isär. Pusha inte med tvång (`--force`).**
+
+## Insatser och bilder (2026-12-13, pushat och provat på telefon)
+
+Gjort på grenen `insatser-och-bilder` från GitHub main och pushat till GitHub main som `24cb6d6` (vanlig push, ingen tvång). Lokala main har inte den här ändringen förrän sammanslagningen (steg A) görs.
+
+- **Insatser** (`logic.js` `WAGERS`): Försiktig +400 / fel 0, Kaxig +800 / fel −200, All-in +1 200 / fel −500. Förut gav både Försiktig och Kaxig 0 vid fel, så Försiktig var meningslös. Knapparna visar vinst och vad fel kostar, och regeltexten i `game.js` är uppdaterad.
+- **Bilder som avslöjade svaret**: `media/tomte.webp` (signaturen JENNY NYSTRÖM) och `media/bauer.webp` (signaturen JOHN BAUER 1913) är beskurna. `media/forvantan.svg` har inte längre rubrikerna FÖRVÄNTAN och VERKLIGHET. Noterat i `media/CREDITS.txt`.
+- Nya bilder får inte visa svaret som text, signatur eller rubrik.
 
 ## Provslagning (gjord av Botbot 7 dec, på Botbots dator)
 
