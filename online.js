@@ -11,7 +11,7 @@
   function explainError(err) {
     const code = (err && err.code) || "";
     if (code.indexOf("permission-denied") >= 0) {
-      return "Rummet gick inte att öppna. Reglerna i Firebase gäller till 15 december 2026.";
+      return "Rummet gick inte att öppna. Kolla reglerna i Firebase.";
     }
     if (code.indexOf("unavailable") >= 0 || code.indexOf("network") >= 0 || (err && err.message === "offline")) {
       return "Ingen kontakt med rummet. Kolla nätet och försök igen.";

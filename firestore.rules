@@ -1,126 +1,101 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Öppet för alla med länken (ingen inloggning), men bara spelets samlingar och bara
-    // de fält och storlekar som index.html faktiskt skriver. Inget datum, spelet slutar aldrig att fungera.
+    // KnowItAlls (GitHub-versionen, rum i online.js). Ingen inloggning, inget datum.
+    // Rum = game/{KOD}, fyra tecken ur ABCDEFGHJKLMNPQRSTUVWXYZ23456789.
+    // Spelare i rum = players/{spelar-id}, spelar-id börjar på "s".
+    // Ingen får radera dokument. Allt annat är stängt.
 
     function str(v, max) { return v is string && v.size() <= max; }
     function num(v, lo, hi) { return v is number && v >= lo && v <= hi; }
-    // Tidsstämplar från Date.now(), godtyckligt rimligt intervall
-    function ts(v) { return num(v, 0, 9999999999999); }
-    function day(v) { return v is string && v.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
     function d() { return request.resource.data; }
     function changed() { return d().diff(resource.data).affectedKeys(); }
+    function isRoomCode(id) { return id.matches('^[A-HJ-NP-Z2-9]{4}$'); }
 
-    // ---------- players ----------
-    // Skapas vid "Gå med"/"Lägg till spelare"; uppdateras bara i kid (barn/vuxen) och ready (med ikväll)
-    match /players/{id} {
-      allow read: if true;
-      allow create: if d().keys().hasOnly(['name', 'emoji', 'kid', 'at', 'ready'])
-                    && d().keys().hasAll(['name', 'emoji', 'kid', 'at'])
-                    && str(d().name, 40) && d().name.size() > 0
-                    && str(d().emoji, 16)
-                    && d().kid is bool
-                    && ts(d().at)
-                    && (!('ready' in d()) || ts(d().ready));
-      allow update: if changed().hasOnly(['kid', 'ready'])
-                    && d().kid is bool
-                    && (!('ready' in d()) || ts(d().ready));
-      allow delete: if true;
-    }
-
-    // ---------- points ----------
-    // Svar i pågående runda (kind quiz, även manuella för spelare utan telefon) och bonuspoäng
-    function quizPoint() {
-      return d().keys().hasOnly(['player', 'pts', 'correct', 'choice', 'roundId', 'idx', 'day', 'kind', 'at', 'manual'])
-          && d().keys().hasAll(['player', 'pts', 'correct', 'choice', 'roundId', 'idx', 'day', 'kind', 'at'])
-          && d().kind == 'quiz'
-          && str(d().player, 40)
-          && num(d().pts, 0, 150)
-          && d().correct is bool
-          && num(d().choice, 0, 3)
-          && str(d().roundId, 24)
-          && num(d().idx, 0, 50)
-          && day(d().day)
-          && ts(d().at)
-          && (!('manual' in d()) || d().manual is bool);
-    }
-    function bonusPoint() {
-      return d().keys().hasOnly(['player', 'pts', 'kind', 'reason', 'day', 'at', 'by'])
-          && d().kind == 'bonus'
-          && str(d().player, 40)
-          && num(d().pts, -100000, 100000)
-          && str(d().reason, 60)
-          && day(d().day)
-          && ts(d().at)
-          && (d().by == null || str(d().by, 40));
-    }
-    match /points/{id} {
-      allow read: if true;
-      allow create, update: if quizPoint() || bonusPoint();
-      allow delete: if true;
+    // ---------- Rum ----------
+    function roomShape(code) {
+      return d().keys().hasOnly(['app', 'code', 'hostId', 'phase', 'qi', 'qIds', 'preps', 'playerIds', 'length', 'cat', 'type', 'created'])
+        && d().keys().hasAll(['app', 'code', 'hostId', 'phase', 'qi', 'qIds', 'preps', 'playerIds', 'length', 'cat', 'type', 'created'])
+        && d().app == 'studio'
+        && d().code == code
+        && str(d().hostId, 40)
+        && d().phase in ['lobby', 'play', 'reveal', 'end']
+        && num(d().qi, 0, 30) && d().qi % 1 == 0
+        && d().qIds is list && d().qIds.size() <= 15
+        && d().preps is map && d().preps.size() <= 15
+        && d().playerIds is list && d().playerIds.size() <= 30
+        && d().length in [5, 10, 15]
+        && d().cat in ['alla', 'sverige', 'historia', 'vetenskap', 'kultur', 'geografi', 'vardag', 'film']
+        && d().type in ['alla', 'slider', 'order', 'odd', 'bluff', 'media']
+        && d().created is timestamp;
     }
 
-    // ---------- custom ----------
-    // Egna frågor. Fotot är en jpeg-dataURL, appen krymper det till högst ~180 kB
-    match /custom/{id} {
-      allow read: if true;
-      allow create: if d().keys().hasOnly(['q', 'a', 'w', 'by', 'at', 'img'])
-                    && d().keys().hasAll(['q', 'a', 'w', 'by', 'at'])
-                    && str(d().q, 200) && str(d().a, 80)
-                    && d().w is list && d().w.size() == 3
-                    && str(d().w[0], 80) && str(d().w[1], 80) && str(d().w[2], 80)
-                    && str(d().by, 40)
-                    && ts(d().at)
-                    && (!('img' in d()) || (str(d().img, 200000)
-                         && d().img.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')));
-      allow delete: if true;
+    match /game/{code} {
+      // Bara rum går att läsa. Gamla game/live, game/used, game/admin, game/r... är stängda.
+      allow get: if isRoomCode(code) && (resource == null || resource.data.app == 'studio');
+      allow list: if false;
+
+      // Skapa rum: samma innehåll som online.js createRoom skriver
+      allow create: if isRoomCode(code) && roomShape(code)
+        && d().phase == 'lobby' && d().qi == 0
+        && d().qIds.size() == 0 && d().preps.size() == 0
+        && d().playerIds.size() == 1 && d().playerIds[0] == d().hostId
+        && d().created == request.time;
+
+      // Ändra rum: gå med/lämna (playerIds), starta (begin), visa svar (reveal), nästa fråga (advance).
+      // app, code, hostId och created får aldrig ändras.
+      allow update: if isRoomCode(code) && resource.data.app == 'studio' && roomShape(code)
+        && changed().hasOnly(['phase', 'qi', 'qIds', 'preps', 'playerIds', 'length', 'cat', 'type']);
+
+      allow delete: if false;
     }
 
-    // ---------- game ----------
-    match /game/{id} {
-      allow read: if true;
+    // ---------- Spelare i rum ----------
+    function answerOk(a) {
+      return a is map
+        && a.keys().hasOnly(['qi', 'guess', 'placed', 'selected', 'wager', 'streakBefore'])
+        && a.keys().hasAll(['qi', 'guess', 'placed', 'selected', 'wager', 'streakBefore'])
+        && num(a.qi, 0, 30)
+        && (a.guess == null || a.guess is number)
+        && a.placed is list && a.placed.size() <= 4
+        && (a.selected == null || str(a.selected, 60))
+        && a.wager in ['forsiktig', 'lagom', 'allin']
+        && num(a.streakBefore, 0, 1000);
     }
 
-    // Pågående runda. Skapas vid "Starta rundan", sedan ändras bara status, idx, qStart och host
-    match /game/live {
-      function liveOk() {
-        return d().status in ['question', 'reveal', 'final', 'lobby']
-            && num(d().idx, 0, 50)
-            && ts(d().qStart)
-            && str(d().host, 40);
-      }
-      allow create, update: if (d().keys().hasOnly(['status', 'roundId', 'cat', 'qs', 'idx', 'qStart', 'dur', 'host', 'day'])
-                                && str(d().roundId, 24) && str(d().cat, 2)
-                                && d().qs is list && d().qs.size() <= 20
-                                && num(d().dur, 5, 120) && day(d().day)
-                                && liveOk())
-                            || (resource != null && changed().hasOnly(['status', 'idx', 'qStart', 'host']) && liveOk());
-      allow delete: if true;
+    function playerShape() {
+      return d().keys().hasOnly(['app', 'room', 'name', 'score', 'streak', 'answeredQi', 'joined', 'answer'])
+        && d().keys().hasAll(['app', 'room', 'name', 'score', 'streak', 'answeredQi', 'joined'])
+        && d().app == 'studio'
+        && d().room is string && (d().room == '' || isRoomCode(d().room))
+        && str(d().name, 18) && d().name.size() > 0
+        && num(d().score, 0, 1000000)
+        && num(d().streak, 0, 1000)
+        && num(d().answeredQi, -1, 30)
+        && d().joined is timestamp
+        && (!('answer' in d()) || answerOk(d().answer));
     }
 
-    // Senast körda frågor: last = {fråge-id: dayKey}, ids = gamla formatet (lista) som får finnas kvar
-    match /game/used {
-      allow create, update: if d().keys().hasOnly(['ids', 'last'])
-                            && (!('ids' in d()) || (d().ids is list && d().ids.size() <= 5000))
-                            && (!('last' in d()) || (d().last is map && d().last.size() <= 5000));
-      allow delete: if true;
+    match /players/{pid} {
+      // Rummet lyssnar med where("room", "==", kod). Regeln får inte kräva app == 'studio' här,
+      // för då nekas frågan (regler är inte filter). Därför kan gamla familjespelare läsas av den som
+      // listar hela samlingen, men de kan inte ändras eller raderas.
+      allow get, list: if true;
+
+      allow create: if pid.matches('^s[0-9a-z]{1,38}$') && playerShape()
+        && d().joined == request.time;
+
+      // Svara, byta namn, lämna rum, nollställas vid ny runda, få poäng vid reveal.
+      // joined får bara ändras till serverns tid, när samma spelare går med i ett annat rum
+      allow update: if resource.data.app == 'studio' && playerShape()
+        && changed().hasOnly(['room', 'name', 'score', 'streak', 'answeredQi', 'answer', 'joined'])
+        && (d().joined == resource.data.joined || d().joined == request.time);
+
+      allow delete: if false;
     }
 
-    // PIN-hashen kan bara sättas en gång. Glömd PIN: radera dokumentet i Firebase-konsolen
-    match /game/admin {
-      allow create: if d().keys().hasOnly(['pin']) && d().pin is string && d().pin.matches('^[0-9a-f]{64}$');
-    }
-
-    // Sammanslagna rundor, id = 'r' + base36-tid
-    match /game/{rid} {
-      allow create, update: if rid.matches('^r[0-9a-z]{1,23}$')
-                            && d().keys().hasOnly(['type', 'day', 'at', 'cat', 'scores'])
-                            && d().type == 'round'
-                            && day(d().day) && ts(d().at)
-                            && str(d().cat, 2)
-                            && d().scores is map && d().scores.size() <= 100;
-      allow delete: if rid.matches('^r[0-9a-z]{1,23}$');
-    }
+    // Allt annat (points, custom, gamla game/live, game/admin, okända samlingar) saknar regel
+    // och är därför stängt. En reservregel match /{col}/{id} { allow read, write: if false; }
+    // skulle bara kosta uttryck, eftersom överlappande regler räknas ihop.
   }
 }
