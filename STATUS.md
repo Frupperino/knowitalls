@@ -6,7 +6,7 @@ Läs STATUS.md först och uppdatera den när en uppgift är klar.
 
 ## Läget: sammanslaget lokalt (steg A klart 2026-12-13)
 
-GitHub och den lokala mappen gick isär 1 november 2026 (`d4f97e8`). De är nu sammanslagna på den lokala grenen `sammanslagning`, som inte är pushad.
+GitHub och den lokala mappen gick isär 1 november 2026 (`d4f97e8`). De är nu sammanslagna på grenen `sammanslagning`, som är pushad till GitHub main.
 
 | Gren | Vad |
 |---|---|
@@ -32,7 +32,7 @@ Pushat till GitHub main som `24cb6d6` (vanlig push) och finns i `sammanslagning`
 - **Bilder som avslöjade svaret**: `media/tomte.webp` (signaturen JENNY NYSTRÖM) och `media/bauer.webp` (signaturen JOHN BAUER 1913) är beskurna. `media/forvantan.svg` har inte längre rubrikerna FÖRVÄNTAN och VERKLIGHET. Noterat i `media/CREDITS.txt`.
 - Nya bilder får inte visa svaret som text, signatur eller rubrik.
 
-## Fler frågor och färre repriser (2026-12-23, inte pushat)
+## Fler frågor och färre repriser (2026-12-23, pushat som `0185610`)
 
 - Frågebanken är utökad från 97 till 330 frågor. Film har nu även textfrågor. 25 nya bildfrågor använder egna SVG-teckningar (flaggor, stjärnbilder, synvillor, vägmärken med mera).
 - De 233 nya frågorna är bara stickprovskollade mot källor (åtta uppslag). Rätta i `questions.js` om något facit ser fel ut.
@@ -53,7 +53,7 @@ Pushat till GitHub main som `24cb6d6` (vanlig push) och finns i `sammanslagning`
 
 ## Steg C klart 2026-12-13
 
-`sammanslagning` är pushad till GitHub main som `8498705` (vanlig push, ingen tvång) och syns på https://frupperino.github.io/knowitalls/. Fortsätt jobba på `sammanslagning` (eller en ny gren från `origin/main`), inte på lokala `main`.
+`sammanslagning` är pushad till GitHub main senast som `0185610` (vanlig push, ingen tvång) och syns på https://frupperino.github.io/knowitalls/. Fortsätt jobba på `sammanslagning` (eller en ny gren från `origin/main`), inte på lokala `main`.
 
 ## Kända problem
 - Utan inloggning kan den som känner en rumskod ändra poäng i just det rummet. Gäller alla regelversioner.
