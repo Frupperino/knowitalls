@@ -1,6 +1,6 @@
 # STATUS: KnowItAlls (mappen fjallkampen)
 
-Senast kontrollerad: 2026-12-13 (lokala mappen `Grottan\fjallkampen`, GitHub `Frupperino/knowitalls` och Firestore-reglerna i konsolen). Plan: `Grottan\knowitalls-plan\knowitalls-plan.md`.
+Senast kontrollerad: 2026-12-23 (lokala mappen `Grottan\fjallkampen`, GitHub `Frupperino/knowitalls` och Firestore-reglerna i konsolen). Plan: `Grottan\knowitalls-plan\knowitalls-plan.md`.
 
 Läs STATUS.md först och uppdatera den när en uppgift är klar.
 
@@ -31,6 +31,15 @@ Pushat till GitHub main som `24cb6d6` (vanlig push) och finns i `sammanslagning`
 - **Insatser** (`logic.js` `WAGERS`): Försiktig +400 / fel 0, Kaxig +800 / fel −200, All-in +1 200 / fel −500. Förut gav både Försiktig och Kaxig 0 vid fel, så Försiktig var meningslös. Knapparna visar vinst och vad fel kostar, och regeltexten i `game.js` är uppdaterad.
 - **Bilder som avslöjade svaret**: `media/tomte.webp` (signaturen JENNY NYSTRÖM) och `media/bauer.webp` (signaturen JOHN BAUER 1913) är beskurna. `media/forvantan.svg` har inte längre rubrikerna FÖRVÄNTAN och VERKLIGHET. Noterat i `media/CREDITS.txt`.
 - Nya bilder får inte visa svaret som text, signatur eller rubrik.
+
+## Fler frågor och färre repriser (2026-12-23, inte pushat)
+
+- Frågebanken är utökad från 97 till 330 frågor. Film har nu även textfrågor. 25 nya bildfrågor använder egna SVG-teckningar (flaggor, stjärnbilder, synvillor, vägmärken med mera).
+- Orsaker till repriserna, utöver en liten bank: rum på egna enheter hade ingen historik alls, historiken rymde bara 48 frågor, avbrutna rundor sparades inte och repriser valdes slumpvis i stället för äldst först. Alla fyra är lagade i `logic.js` och `game.js`.
+- I rum gäller värdens historik. Firestore-reglerna är oförändrade.
+- Bildkällan visas först i facit, eftersom den avslöjade svaret på några frågor.
+- Skripten i `index.html` har `?v=20261223` så att gamla cachade frågor inte blandas med nya.
+- Provat lokalt: `node check-questions.mjs`, solo i webbläsaren och rumsflödet med en låtsas-Firebase. Inte provat mot riktiga databasen.
 
 ## Firestore-regler
 

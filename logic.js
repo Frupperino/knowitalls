@@ -188,16 +188,23 @@
     return Math.min(100, Math.max(0, p));
   }
 
+  /* Historiken har senast visade frågan först. Taket ska rymma hela banken med marginal. */
+  function remember(recentIds, ids, max) {
+    return Array.from(new Set((ids || []).concat(recentIds || []))).slice(0, max || 1000);
+  }
+
   function dealRound(all, opts, recentIds, rng) {
     const cat = (opts && opts.cat) || "alla";
     const type = (opts && opts.type) || "alla";
     const n = Math.max(0, (opts && opts.n) || 0);
     const pool = all.filter((q) => (cat === "alla" || q.cat === cat) && (type === "alla" || q.type === type));
-    const recent = new Set(recentIds || []);
+    const recent = new Map();
+    (recentIds || []).forEach((id, i) => { if (!recent.has(id)) recent.set(id, i); });
     const fresh = pool.filter((q) => !recent.has(q.id));
-    const stale = pool.filter((q) => recent.has(q.id));
+    // Repriser: den som visades för längst sedan kommer först.
+    const stale = pool.filter((q) => recent.has(q.id)).sort((a, b) => recent.get(b.id) - recent.get(a.id));
     const seen = new Set();
-    const bag = shuffle(fresh, rng).concat(shuffle(stale, rng)).filter((q) => {
+    const bag = shuffle(fresh, rng).concat(stale).filter((q) => {
       if (seen.has(q.id)) return false;
       seen.add(q.id);
       return true;
@@ -218,8 +225,17 @@
       const takeTypes = n >= 5 ? types.length : 4;
       for (let i = 0; i < takeTypes; i++) {
         const t = types[i];
-        const c = bag.find((q) => q.type === t && !used.has(q.id) && !blocked(q));
+        const c = bag.find((q) => q.type === t && !used.has(q.id) && !blocked(q) && (!fresh.length || !recent.has(q.id)));
         if (c) take(c);
+      }
+    }
+    // Ospelat går före repriser, även om två frågor då delar grupp.
+    for (let i = 0; i < bag.length && picked.length < n; i++) if (!recent.has(bag[i].id)) take(bag[i]);
+    for (let i = 0; i < bag.length && picked.length < n; i++) {
+      const q = bag[i];
+      if (!recent.has(q.id) && !used.has(q.id)) {
+        picked.push(q);
+        used.add(q.id);
       }
     }
     for (let i = 0; i < bag.length && picked.length < n; i++) take(bag[i]);
@@ -248,6 +264,7 @@
     WAGERS: WAGERS,
     RANKS: RANKS,
     shuffle: shuffle,
+    remember: remember,
     fmtNum: fmtNum,
     fmtInt: fmtInt,
     snap: snap,

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <!-- Egen teckning för KnowItAlls. Bilden får inte innehålla svaret som text, därför saknas titel här. Alt-texten ligger i questions.js. -->
+  <rect width="900" height="600" rx="28" fill="#0d1b33"/>
+  <path d="M130,190L270,215" stroke="#5f7fa8" stroke-width="4"/><path d="M270,215L375,275" stroke="#5f7fa8" stroke-width="4"/><path d="M375,275L495,315" stroke="#5f7fa8" stroke-width="4"/><path d="M495,315L520,430" stroke="#5f7fa8" stroke-width="4"/><path d="M520,430L720,425" stroke="#5f7fa8" stroke-width="4"/><path d="M720,425L750,275" stroke="#5f7fa8" stroke-width="4"/><path d="M750,275L495,315" stroke="#5f7fa8" stroke-width="4"/><circle cx="130" cy="190" r="13" fill="#fff6d8"/><circle cx="270" cy="215" r="13" fill="#fff6d8"/><circle cx="375" cy="275" r="13" fill="#fff6d8"/><circle cx="495" cy="315" r="13" fill="#fff6d8"/><circle cx="520" cy="430" r="13" fill="#fff6d8"/><circle cx="720" cy="425" r="13" fill="#fff6d8"/><circle cx="750" cy="275" r="13" fill="#fff6d8"/>
+</svg>

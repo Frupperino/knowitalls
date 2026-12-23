@@ -12,12 +12,13 @@ const errors = [];
 const ids = new Set();
 const cats = {};
 const types = {};
+const facts = new Map();
 
 function err(id, msg) {
   errors.push((id || "?") + ": " + msg);
 }
 
-if (!Array.isArray(qs) || qs.length < 60) err(null, "behöver minst 60 frågor, fick " + (qs && qs.length));
+if (!Array.isArray(qs) || qs.length < 300) err(null, "behöver minst 300 frågor, fick " + (qs && qs.length));
 
 for (const q of qs) {
   if (ids.has(q.id)) err(q.id, "dubblett");
@@ -31,6 +32,13 @@ for (const q of qs) {
   const body = (q.explain || "").slice("Visste du att ".length);
   const terms = body.match(/[.!?]/g) || [];
   if (terms.length !== 1 || !/[.!?]$/.test(q.explain)) err(q.id, "förklaringen ska vara en mening");
+  // Samma påstående, alternativ eller fråga två gånger känns som en repris även med olika id.
+  const fact = q.type === "bluff" ? q.claim
+    : q.type === "order" ? q.q + q.items.slice().sort().join("|")
+    : q.type === "odd" ? q.items.map((i) => i.label).sort().join("|")
+    : q.type === "media" ? q.q + q.media.src : q.q;
+  if (facts.has(fact)) err(q.id, "samma innehåll som " + facts.get(fact));
+  facts.set(fact, q.id);
   if (q.type === "slider") {
     for (const k of ["min", "max", "step", "start", "answer", "perfect", "zero"]) {
       if (typeof q[k] !== "number" || !Number.isFinite(q[k])) err(q.id, k + " ogiltigt");
@@ -82,9 +90,9 @@ for (const q of qs) {
   }
 }
 
-for (const [cat, n] of Object.entries(cats)) if (n < 8) err(cat, "bara " + n + " frågor");
-for (const t of ["slider", "order", "odd", "bluff"]) if ((types[t] || 0) < 12) err(t, "bara " + (types[t] || 0));
-if ((types.media || 0) < 8) err("media", "bara " + (types.media || 0));
+for (const [cat, n] of Object.entries(cats)) if (n < 38) err(cat, "bara " + n + " frågor");
+for (const t of ["slider", "order", "odd", "bluff"]) if ((types[t] || 0) < 60) err(t, "bara " + (types[t] || 0));
+if ((types.media || 0) < 30) err("media", "bara " + (types.media || 0));
 
 if (KIA.multFor(0) !== 1 || KIA.multFor(1) !== 1 || KIA.multFor(2) !== 1.5 || KIA.multFor(3) !== 2) {
   err("mult", "fel multiplikator");
@@ -101,6 +109,49 @@ for (let i = 0; i < 30; i++) {
   if (round.length === 10) roundsOk++;
 }
 if (roundsOk !== 30) err("deal", "för korta rundor");
+
+// Repriser: inget får komma tillbaka förrän hela urvalet är spelat, och då kommer det äldsta först.
+if (typeof KIA.remember !== "function") {
+  err("historik", "KIA.remember saknas");
+} else {
+  for (const cat of Object.keys(KIA.CATS)) {
+    for (const type of ["slider", "order", "odd", "bluff"]) {
+      const pool = qs.filter((q) => q.cat === cat && q.type === type);
+      let hist = [];
+      const played = new Set();
+      for (let r = 0; r < pool.length; r++) {
+        const q = KIA.dealRound(qs, { cat: cat, type: type, n: 1 }, hist, Math.random)[0];
+        if (played.has(q.id)) err(q.id, "repris fast det finns ospelade frågor");
+        played.add(q.id);
+        hist = KIA.remember(hist, [q.id]);
+      }
+    }
+  }
+  // Hela tiorundor i en form eller ett ämne: ospelade frågor går före repriser även när gruppen krockar.
+  const combos = Object.keys(KIA.TYPES).map((type) => ({ cat: "alla", type: type, n: 10 }))
+    .concat(Object.keys(KIA.CATS).map((cat) => ({ cat: cat, type: "alla", n: 10 })));
+  for (const o of combos) {
+    const pool = qs.filter((q) => (o.cat === "alla" || q.cat === o.cat) && (o.type === "alla" || q.type === o.type));
+    let hist = [];
+    const played = new Set();
+    for (let r = 0; r < Math.floor(pool.length / 10); r++) {
+      for (const q of KIA.dealRound(pool, o, hist, Math.random)) {
+        if (played.has(q.id)) err(q.id, "repris i runda " + (r + 1) + " av " + o.cat + "/" + o.type);
+        played.add(q.id);
+        hist = KIA.remember(hist, [q.id]);
+      }
+    }
+  }
+  // Nyast först i historiken: q0 spelades senast, q9 för längst sedan.
+  const mini = Array.from({ length: 10 }, (_, i) => ({ id: "q" + i, cat: "sverige", type: "bluff" }));
+  for (let i = 0; i < 50; i++) {
+    const got = KIA.dealRound(mini, { cat: "alla", type: "bluff", n: 3 }, mini.map((q) => q.id), Math.random).map((q) => q.id).sort().join();
+    if (got !== "q7,q8,q9") { err("historik", "äldsta repriserna ska komma först, fick " + got); break; }
+  }
+  const mem = KIA.remember(["a", "b", "c"], ["c", "d"]);
+  if (mem.join() !== "c,d,a,b") err("historik", "remember ska flytta fram utan dubbletter, fick " + mem.join());
+  if (KIA.remember(qs.map((q) => q.id), []).length !== qs.length) err("historik", "hela banken får inte plats");
+}
 
 const year = qs.find((q) => q.id === "his-vasa");
 if (KIA.withUnit(year, 1628) !== "1628") err("year", KIA.withUnit(year, 1628));

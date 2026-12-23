@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <!-- Egen teckning för KnowItAlls. Bilden får inte innehålla svaret som text, därför saknas titel här. Alt-texten ligger i questions.js. -->
+  <rect width="900" height="600" rx="28" fill="#b9cfdd"/>
+  <g transform="rotate(45 450 300)"><rect x="270" y="120" width="360" height="360" rx="26" fill="#fff" stroke="#222" stroke-width="5"/><rect x="315" y="165" width="270" height="270" rx="10" fill="#ffcd00"/></g>
+</svg>

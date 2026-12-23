@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <!-- Egen teckning för KnowItAlls. Bilden får inte innehålla svaret som text, därför saknas titel här. Alt-texten ligger i questions.js. -->
+  <rect width="900" height="600" rx="28" fill="#f6efe3"/>
+  <g transform="translate(0 0)"><rect x="100" y="282" width="36" height="36" rx="18" fill="#1c140f"/><rect x="156" y="282" width="36" height="36" rx="18" fill="#1c140f"/><rect x="212" y="282" width="36" height="36" rx="18" fill="#1c140f"/><rect x="268" y="282" width="108" height="36" rx="18" fill="#1c140f"/><rect x="396" y="282" width="108" height="36" rx="18" fill="#1c140f"/><rect x="524" y="282" width="108" height="36" rx="18" fill="#1c140f"/><rect x="652" y="282" width="36" height="36" rx="18" fill="#1c140f"/><rect x="708" y="282" width="36" height="36" rx="18" fill="#1c140f"/><rect x="764" y="282" width="36" height="36" rx="18" fill="#1c140f"/></g>
+</svg>

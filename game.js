@@ -81,7 +81,7 @@
         sound: stats.sound,
         best10: stats.best10,
         last: stats.last,
-        recentIds: stats.recentIds.slice(0, 48),
+        recentIds: stats.recentIds,
         names: stats.names,
       }));
     } catch (e) { /* privat läge */ }
@@ -360,7 +360,8 @@ function keysHint(q) {
     ).join("") + "</div>";
   }
 
-  function mediaFigure(q) {
+  /* Källan visas först i facit, eftersom namn och årtal kan vara svaret. */
+  function mediaFigure(q, open) {
     const m = q.media;
     let inner;
     if (m.kind === "video") {
@@ -370,7 +371,7 @@ function keysHint(q) {
       inner = '<img src="' + esc(m.src) + '" alt="' + esc(m.alt || "") + '">';
     }
     return '<figure class="stage-media">' + inner + "</figure>" +
-      (m.credit ? '<p class="credit">' + esc(m.credit) + "</p>" : "");
+      (m.credit && !open ? '<p class="credit">' + esc(m.credit) + "</p>" : "");
   }
 
   function mediaBody(entry) {
@@ -379,7 +380,7 @@ function keysHint(q) {
     const choices = items.map((item, i) =>
       '<button type="button" class="choice" data-act="media" data-v="' + esc(item.id) + '" aria-pressed="' + (S.selected === item.id) + '">' + (i + 1) + ". " + esc(item.label) + "</button>"
     ).join("");
-    return mediaFigure(q) + wagerBar() + '<div class="choices">' + choices + "</div>";
+    return mediaFigure(q, true) + wagerBar() + '<div class="choices">' + choices + "</div>";
   }
 
   function sliderBody(q) {
@@ -523,9 +524,17 @@ function keysHint(q) {
     return !!S.selected;
   }
 
+  /* Sparas när frågan visas, så även avbrutna rundor och rum räknas. */
+  function markSeen(id) {
+    if (!id || stats.recentIds[0] === id) return;
+    stats.recentIds = KIA.remember(stats.recentIds, [id]);
+    save();
+  }
+
   function openQuestion() {
     const entry = cur();
     const q = entry.q;
+    markSeen(q.id);
     S.wager = "lagom";
     S.selected = null;
     S.placed = [null, null, null, null];
@@ -638,7 +647,6 @@ function keysHint(q) {
         S.newRecord = true;
       }
     }
-    stats.recentIds = S.deck.map((d) => d.q.id).concat(stats.recentIds).slice(0, 48);
     save();
     S.screen = "end";
     render({ scroll: true });
@@ -1106,6 +1114,7 @@ function keysHint(q) {
     const room = S.online.room;
     if (!room) return;
     syncOnlineModels();
+    if (room.phase === "play" || room.phase === "reveal") markSeen((room.qIds || [])[room.qi || 0]);
     if (room.phase === "lobby") S.screen = "online-lobby";
     else if (room.phase === "play") {
       const me = S.players.find(function (p) { return p.id === S.online.playerId; });
@@ -1240,7 +1249,7 @@ function keysHint(q) {
     const room = S.online.room;
     if (!api || !room) return;
     const n = room.length || S.length || 5;
-    const dealt = KIA.dealRound(BANK, { cat: room.cat || "alla", type: room.type || "alla", n: n }, []);
+    const dealt = KIA.dealRound(BANK, { cat: room.cat || "alla", type: room.type || "alla", n: n }, stats.recentIds);
     const preps = {};
     dealt.forEach(function (q) { preps[q.id] = prepFor(q); });
     S.celebrated = false;

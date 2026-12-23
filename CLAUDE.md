@@ -9,6 +9,8 @@ Frågesport på svenska, en statisk webbapp som kan ligga på GitHub Pages. Inge
 - `logic.js` är poäng, svit, kortgivning och titlar, utan DOM.
 - `game.js` är vyerna: solo, sällskap utan tak på fyra, glidare, ordning, udda fågeln, sant eller bluff, bild och klipp.
 - `media/` är lokala bilder och korta mp4-klipp. Inga externa länkar. Se `media/CREDITS.txt`.
+- `dealRound` i `logic.js` tar ospelade frågor först och därefter den som visades för längst sedan. Historiken (`recentIds` i `localStorage`) sparas när en fråga visas, i alla spellägen. I rum styr värdens historik. Ändra aldrig ett befintligt fråge-id.
+- Höj `?v=` på skripten i `index.html` när `questions.js` eller annan kod ändras, så att alla i ett rum har samma bank.
 - `check-questions.mjs` kollar att banken och poängen hänger ihop: `node check-questions.mjs`.
 - Rekord för en blandad tiorunda sparas i `localStorage` under `kia-studio-v1`.
 - `online.js` sköter rummet i Firestore. Rum = `game/{KOD}` (fyra tecken), spelare i rum = `players/{spelar-id}` (börjar på "s").

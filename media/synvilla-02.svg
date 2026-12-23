@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <!-- Egen teckning för KnowItAlls. Bilden får inte innehålla svaret som text, därför saknas titel här. Alt-texten ligger i questions.js. -->
+  <rect width="900" height="600" rx="28" fill="#f6efe3"/>
+  <circle cx="410.0" cy="300.0" r="68" fill="#8d99a6"/><circle cx="335.0" cy="429.9" r="68" fill="#8d99a6"/><circle cx="185.0" cy="429.9" r="68" fill="#8d99a6"/><circle cx="110.0" cy="300.0" r="68" fill="#8d99a6"/><circle cx="185.0" cy="170.1" r="68" fill="#8d99a6"/><circle cx="335.0" cy="170.1" r="68" fill="#8d99a6"/><circle cx="260" cy="300" r="46" fill="#d63a2c"/><circle cx="738.0" cy="300.0" r="18" fill="#8d99a6"/><circle cx="715.2" cy="355.2" r="18" fill="#8d99a6"/><circle cx="660.0" cy="378.0" r="18" fill="#8d99a6"/><circle cx="604.8" cy="355.2" r="18" fill="#8d99a6"/><circle cx="582.0" cy="300.0" r="18" fill="#8d99a6"/><circle cx="604.8" cy="244.8" r="18" fill="#8d99a6"/><circle cx="660.0" cy="222.0" r="18" fill="#8d99a6"/><circle cx="715.2" cy="244.8" r="18" fill="#8d99a6"/><circle cx="660" cy="300" r="46" fill="#d63a2c"/>
+</svg>
