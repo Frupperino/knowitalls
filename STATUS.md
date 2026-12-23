@@ -35,6 +35,7 @@ Pushat till GitHub main som `24cb6d6` (vanlig push) och finns i `sammanslagning`
 ## Fler frågor och färre repriser (2026-12-23, inte pushat)
 
 - Frågebanken är utökad från 97 till 330 frågor. Film har nu även textfrågor. 25 nya bildfrågor använder egna SVG-teckningar (flaggor, stjärnbilder, synvillor, vägmärken med mera).
+- De 233 nya frågorna är bara stickprovskollade mot källor (åtta uppslag). Rätta i `questions.js` om något facit ser fel ut.
 - Orsaker till repriserna, utöver en liten bank: rum på egna enheter hade ingen historik alls, historiken rymde bara 48 frågor, avbrutna rundor sparades inte och repriser valdes slumpvis i stället för äldst först. Alla fyra är lagade i `logic.js` och `game.js`.
 - I rum gäller värdens historik. Firestore-reglerna är oförändrade.
 - Bildkällan visas först i facit, eftersom den avslöjade svaret på några frågor.

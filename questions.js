@@ -1,5 +1,5 @@
 /* Frågebank för KnowItAlls. Varje förklaring är en mening.
-   Siffror är kollade mot bland annat SCB, SMHI, riksdagen, STF,
+   Siffror i de första 97 frågorna är kollade mot bland annat SCB, SMHI, riksdagen, STF,
    Øresundsbron, Tarfala/Stockholms universitet och Eurovision, läget hösten 2026. */
 window.KIA_QUESTIONS = [
   {
@@ -131,7 +131,7 @@ window.KIA_QUESTIONS = [
     explain: "Visste du att Berlinmuren öppnades kvällen den 9 november 1989, efter att en presskonferens råkat säga att utresorna gällde genast?"
   },
   {
-    id: "his-mane", cat: "historia", type: "slider",
+    id: "his-mane", cat: "historia", type: "slider", group: "rymd",
     q: "Vilket år klev en människa ut på månen för första gången?",
     unit: "", min: 1940, max: 2005, step: 1, start: 1957, answer: 1969, perfect: 0, zero: 30,
     explain: "Visste du att Neil Armstrong klev ut på månen den 20 juli 1969, under färden med Apollo 11?"
@@ -813,7 +813,7 @@ window.KIA_QUESTIONS = [
     explain: "Visste du att Jenny Nyström ritade tomtar med luva och vitt skägg så ofta att hon i praktiken formade hur den svenska jultomten ser ut?"
   },
 
-  /* Utökningen i december 2026 */
+  /* Utökningen i december 2026: 233 frågor, bara stickprov kollade mot källor. */
   {
     id: "sve-vattern", cat: "sverige", type: "slider",
     q: "Hur djup är Vättern på det djupaste stället?",
@@ -875,7 +875,7 @@ window.KIA_QUESTIONS = [
     q: "Lägg öarna efter yta, störst först.",
     hint: "Störst yta först",
     items: ["Gotland", "Öland", "Orust", "Hisingen"],
-    explain: "Visste du att Gotland är störst, följt av Öland och Orust, och att en stor del av Göteborg ligger på ön Hisingen?"
+    explain: "Visste du att Gotland är störst av de här fyra, följt av Öland, Orust och sist Hisingen, där en stor del av Göteborg ligger?"
   },
   {
     id: "sve-sedlar", cat: "sverige", type: "order",
@@ -1079,10 +1079,10 @@ window.KIA_QUESTIONS = [
     q: "Lägg personerna efter när de levde, äldst först.",
     hint: "Levde först",
     items: ["Julius Caesar", "Karl den store", "Leonardo da Vinci", "Napoleon"],
-    explain: "Visste du att Caesar levde på 100-talet före vår tideräkning, Karl den store omkring år 800, Leonardo da Vinci på 1400-talet och Napoleon omkring år 1800?"
+    explain: "Visste du att Caesar levde under det sista århundradet före vår tideräkning, Karl den store omkring år 800, Leonardo da Vinci på 1400-talet och Napoleon omkring år 1800?"
   },
   {
-    id: "his-rymd", cat: "historia", type: "order",
+    id: "his-rymd", cat: "historia", type: "order", group: "rymd",
     q: "Lägg rymdhändelserna i tidsordning, äldst först.",
     hint: "Äldst först",
     items: ["Sputnik 1", "Jurij Gagarins rymdfärd", "Första månlandningen med människor", "Första rymdfärjan"],
