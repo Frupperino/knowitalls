@@ -36,9 +36,10 @@ Pushat till GitHub main som `24cb6d6` (vanlig push) och finns i `sammanslagning`
 
 - Frågebanken är utökad från 97 till 330 frågor. Film har nu även textfrågor. 25 nya bildfrågor använder egna SVG-teckningar (flaggor, stjärnbilder, synvillor, vägmärken med mera).
 - De 330 frågorna ligger på GitHub main.
-- **Faktagranskat 2026-12-24:** de 15 nya glidarfrågorna i Sverige (7) och Historia (8) är kollade mot källor: facit, spann, enhet och förklaring. Inga fel hittades, så `questions.js` och `?v=` är oförändrade.
+- **Faktagranskat 2026-12-24:** alla 57 nya glidarfrågor är kollade (facit, spann, enhet och förklaring): Sverige 7, Historia 8, Vetenskap 9, Kultur 7, Geografi 8, Vardag 8 och Film 10. De flesta är kollade mot källor på nätet, rena räknefrågor är uträknade. Inga fel hittades, så `questions.js` och `?v=` är oförändrade.
 - Vättern (`sve-vattern`): källorna är oense om största djupet. Jönköpings kommun och Länsstyrelsen anger 128 m, SMHI anger 120 m. Facit 128 är kvar, och en gissning på 120 ger också full poäng.
-- Övriga nya frågor är bara stickprovskollade mot källor (åtta uppslag). Rätta i `questions.js` om något facit ser fel ut.
+- Tv-starten (`fil-svt`): SVT anger officiell start 4 september 1956, medan SOU 1997:60 och norska SNL anger 1957. Facit 1956 är kvar.
+- De nya frågorna av andra typer (ordning, udda fågeln, bluff, bild) är bara stickprovskollade mot källor (åtta uppslag). Rätta i `questions.js` om något facit ser fel ut.
 - Orsaker till repriserna, utöver en liten bank: rum på egna enheter hade ingen historik alls, historiken rymde bara 48 frågor, avbrutna rundor sparades inte och repriser valdes slumpvis i stället för äldst först. Alla fyra är lagade i `logic.js` och `game.js`.
 - I rum gäller värdens historik. Firestore-reglerna är oförändrade.
 - Bildkällan visas först i facit, eftersom den avslöjade svaret på några frågor.
