@@ -43,8 +43,15 @@ Pushat till GitHub main som `24cb6d6` (vanlig push) och finns i `sammanslagning`
 - Orsaker till repriserna, utöver en liten bank: rum på egna enheter hade ingen historik alls, historiken rymde bara 48 frågor, avbrutna rundor sparades inte och repriser valdes slumpvis i stället för äldst först. Alla fyra är lagade i `logic.js` och `game.js`.
 - I rum gäller värdens historik. Firestore-reglerna är oförändrade.
 - Bildkällan visas först i facit, eftersom den avslöjade svaret på några frågor.
-- Skripten i `index.html` har `?v=20261223` så att gamla cachade frågor inte blandas med nya.
+- Skripten i `index.html` fick `?v=20261223` så att gamla cachade frågor inte blandas med nya.
 - Provat lokalt: `node check-questions.mjs`, solo i webbläsaren och rumsflödet med en låtsas-Firebase. Inte provat mot riktiga databasen.
+
+## Rumsknappar högst upp (2026-12-24, inte pushat)
+
+- Startsidan har nu "Gå med i rum" och "Skapa rum" direkt under rubriken. Kortet "Spela ihop" och länken "Har du en kod?" är borttagna, knapparna ersätter dem.
+- "Jag har en kod" ligger överst på sidan "Öppna ett rum" i stället för längst ner. Där finns nu också en Tillbaka-knapp.
+- Skripten har `?v=20261224`.
+- Provat lokalt i mobil- och datorstorlek: knapparna leder rätt. Inget rum skapades, för det skriver i riktiga databasen.
 
 ## Firestore-regler
 

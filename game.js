@@ -219,7 +219,7 @@
       record = '<p class="fine">Inget rekord än. En blandad tiorunda skriver in dig.</p>';
     }
     return shell(
-      '<div class="home"><section class="hero"><p class="kicker">Frågesport på svenska</p><h1>Vem kan mest ikväll?</h1><p class="lede">Glid fram till rätt år, lägg saker i ordning, avslöja bluffen eller gissa vad bilden och klippet är.</p>' + record + '<p class="fine"><button type="button" class="linkish" data-act="help">Så funkar det</button> · <button type="button" class="linkish" data-act="online-join">Har du en kod?</button></p></section><section><div class="modes"><button type="button" class="mode solo" data-act="solo"><small>En spelare</small><strong>Solo</strong><span>En runda, ett rekord, ingen att skylla på.</span></button><button type="button" class="mode" data-act="party"><small>Samma telefon</small><strong>Sällskap</strong><span>Skicka luren. Så många ni är.</span></button><button type="button" class="mode" data-act="online"><small>Egna enheter</small><strong>Spela ihop</strong><span>Ett rum, en länk. Alla svarar på sin telefon eller dator.</span></button></div><div class="mechs" style="margin-top:12px">' + tiles + '</div><p class="fine">Poäng och rekord stannar i den här telefonen. ' + BANK.length + " frågor i leken.</p></section></div>"
+      '<div class="home"><section class="hero"><p class="kicker">Frågesport på svenska</p><h1>Vem kan mest ikväll?</h1><p class="lede">Glid fram till rätt år, lägg saker i ordning, avslöja bluffen eller gissa vad bilden och klippet är.</p><div class="rowbtns roomgo"><button type="button" class="primary" data-act="online-join">Gå med i rum</button><button type="button" class="ghost" data-act="online">Skapa rum</button></div>' + record + '<p class="fine"><button type="button" class="linkish" data-act="help">Så funkar det</button></p></section><section><div class="modes"><button type="button" class="mode solo" data-act="solo"><small>En spelare</small><strong>Solo</strong><span>En runda, ett rekord, ingen att skylla på.</span></button><button type="button" class="mode" data-act="party"><small>Samma telefon</small><strong>Sällskap</strong><span>Skicka luren. Så många ni är.</span></button></div><div class="mechs" style="margin-top:12px">' + tiles + '</div><p class="fine">Poäng och rekord stannar i den här telefonen. ' + BANK.length + " frågor i leken.</p></section></div>"
     );
   }
 
@@ -280,7 +280,7 @@
       ["Satsa", "På udda fågeln, sant eller bluff och bildfrågor väljer du insats innan du låser. Försiktig ger 400 och kostar inget om du har fel. Kaxig ger 800 men kostar 200 vid fel. All-in ger 1 200 men kostar 500 vid fel. Poängen kan inte gå under noll."],
       ["Svit", "Håller du i gång sviten ger den tredje träffen ×1,5 och varje träff därefter ×2. En träff är ett rätt svar, eller minst 500 poäng på en glidare eller en ordning. En miss nollar sviten. I sällskap har var och en sin egen."],
       ["Bild och klipp", "En stillbild eller ett kort, tyst klipp. Det spelas upp direkt i sidan, och Spela igen startar om. Satsa och välj vad du tror att du ser."],
-      ["Solo och sällskap", "Solo är fem, tio eller femton frågor. Rekordet sparas för en blandad tiorunda, i den här telefonen. I sällskap lägger ni till så många spelare ni är och väljer en, två eller tre frågor var. Spela ihop ger ett rum och en länk, så var och en svarar på sin egen telefon eller dator."],
+      ["Solo och sällskap", "Solo är fem, tio eller femton frågor. Rekordet sparas för en blandad tiorunda, i den här telefonen. I sällskap lägger ni till så många spelare ni är och väljer en, två eller tre frågor var. Skapa rum ger en kod och en länk, så var och en svarar på sin egen telefon eller dator."],
     ];
     return shell(
       '<article class="card narrow help"><p class="kicker">Regler</p><h2>Så funkar det</h2>' +
@@ -1378,6 +1378,7 @@ function keysHint(q) {
     const types = chip("type", "alla", "Blandat", S.type === "alla") + Object.keys(KIA.TYPES).map(function (k) { return chip("type", k, KIA.TYPES[k].name, S.type === k); }).join("");
     return shell(
       '<article class="card narrow"><p class="kicker">Egna enheter</p><h2>Öppna ett rum</h2><p class="sub">Du blir värd. De andra öppnar länken på sin telefon eller dator.</p>' +
+      '<button type="button" class="ghost havecode" data-act="online-join">Jag har en kod</button>' +
       (S.online.error ? '<p class="notice">' + esc(S.online.error) + "</p>" : "") +
       (S.online.status ? '<p class="hint">' + esc(S.online.status) + "</p>" : "") +
       '<label class="namefield">Ditt namn<input data-onlinename="1" maxlength="18" placeholder="Namn" value="' + esc(S.online.name || "") + '" autocomplete="off"></label>' +
@@ -1385,7 +1386,7 @@ function keysHint(q) {
       '<div class="block"><span class="lbl">Kategori</span><div class="chips">' + cats + "</div></div>" +
       '<div class="block"><span class="lbl">Frågeform</span><div class="chips">' + types + "</div></div>" +
       '<button type="button" class="primary" data-act="create-room">Skapa rum</button>' +
-      '<button type="button" class="ghost" data-act="online-join">Jag har en kod</button></article>'
+      '<button type="button" class="ghost" data-act="home">Tillbaka</button></article>'
     );
   }
   function viewOnlineJoin() {
