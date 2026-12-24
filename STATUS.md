@@ -14,7 +14,7 @@ GitHub och den lokala mappen gick isär 1 november 2026 (`d4f97e8`). De är nu s
 | `lokal-2026-11-16` | Sparat läge av gamla lokala main (`fc8d36c`): gamla familjefrågesporten med barnläge, admin-PIN och "Leden mot toppen", plus STATUS-commits. Rör den inte. |
 | `main` (lokal) | Samma som `lokal-2026-11-16`. Används inte längre. |
 | `insatser-och-bilder` | Gammalt läge av GitHub main (`24cb6d6`). Kan tas bort. |
-| GitHub `main` | `0185610` med 330 frågor (kontrollerat 2026-12-24), det som syns på https://frupperino.github.io/knowitalls/. |
+| GitHub `main` | `aec1cf2` plus en STATUS-commit, 330 frågor och rumsknappar högst upp (pushat 2026-12-24), det som syns på https://frupperino.github.io/knowitalls/. |
 
 Vid sammanslagningen:
 - `index.html`: GitHub-versionen (laddar `questions.js`, `logic.js`, `online.js`, `game.js`). Gamla lokala ändringar (senast körda frågor per dag, fotokrympning) hörde till gamla appen och följde inte med. Nya appen sparar senast körda frågor i `localStorage` (`stats.recentIds`).
@@ -46,7 +46,7 @@ Pushat till GitHub main som `24cb6d6` (vanlig push) och finns i `sammanslagning`
 - Skripten i `index.html` fick `?v=20261223` så att gamla cachade frågor inte blandas med nya.
 - Provat lokalt: `node check-questions.mjs`, solo i webbläsaren och rumsflödet med en låtsas-Firebase. Inte provat mot riktiga databasen.
 
-## Rumsknappar högst upp (2026-12-24, inte pushat)
+## Rumsknappar högst upp (2026-12-24, pushat som `aec1cf2`)
 
 - Startsidan har nu "Gå med i rum" och "Skapa rum" direkt under rubriken. Kortet "Spela ihop" och länken "Har du en kod?" är borttagna, knapparna ersätter dem.
 - "Jag har en kod" ligger överst på sidan "Öppna ett rum" i stället för längst ner. Där finns nu också en Tillbaka-knapp.
@@ -64,7 +64,7 @@ Pushat till GitHub main som `24cb6d6` (vanlig push) och finns i `sammanslagning`
 
 ## Steg C klart 2026-12-13
 
-`sammanslagning` är pushad till GitHub main senast som `0185610` (vanlig push, ingen tvång) och syns på https://frupperino.github.io/knowitalls/. Fortsätt jobba på `sammanslagning` (eller en ny gren från `origin/main`), inte på lokala `main`.
+`sammanslagning` är pushad till GitHub main senast 2026-12-24 med `aec1cf2` (vanlig push, ingen tvång) och syns på https://frupperino.github.io/knowitalls/. Fortsätt jobba på `sammanslagning` (eller en ny gren från `origin/main`), inte på lokala `main`.
 
 ## Kända problem
 - Utan inloggning kan den som känner en rumskod ändra poäng i just det rummet. Gäller alla regelversioner.
