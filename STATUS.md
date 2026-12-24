@@ -1,6 +1,6 @@
 # STATUS: KnowItAlls (mappen fjallkampen)
 
-Senast kontrollerad: 2026-12-23 (lokala mappen `Grottan\fjallkampen`, GitHub `Frupperino/knowitalls` och Firestore-reglerna i konsolen). Plan: `Grottan\knowitalls-plan\knowitalls-plan.md`.
+Senast kontrollerad: 2026-12-24 (lokala mappen `Grottan\fjallkampen` och GitHub `Frupperino/knowitalls`). Firestore-reglerna i konsolen kontrollerades senast 2026-12-23. Plan: `Grottan\knowitalls-plan\knowitalls-plan.md`.
 
 Läs STATUS.md först och uppdatera den när en uppgift är klar.
 
@@ -13,8 +13,8 @@ GitHub och den lokala mappen gick isär 1 november 2026 (`d4f97e8`). De är nu s
 | `sammanslagning` | GitHub main (`24cb6d6`) + lokala historiken, med en merge-commit, plus steg B (publicerade regler i `firestore.rules`, regeltest, ny feltext i `online.js`). Spelet är GitHub-versionen: statisk frågesport, solo och sällskap, rum med inbjudningslänk (`online.js`), bild- och klippfrågor. |
 | `lokal-2026-11-16` | Sparat läge av gamla lokala main (`fc8d36c`): gamla familjefrågesporten med barnläge, admin-PIN och "Leden mot toppen", plus STATUS-commits. Rör den inte. |
 | `main` (lokal) | Samma som `lokal-2026-11-16`. Används inte längre. |
-| `insatser-och-bilder` | Samma som GitHub main `24cb6d6`. Kan tas bort. |
-| GitHub `main` | `24cb6d6`, det som syns på https://frupperino.github.io/knowitalls/. |
+| `insatser-och-bilder` | Gammalt läge av GitHub main (`24cb6d6`). Kan tas bort. |
+| GitHub `main` | `0185610` med 330 frågor (kontrollerat 2026-12-24), det som syns på https://frupperino.github.io/knowitalls/. |
 
 Vid sammanslagningen:
 - `index.html`: GitHub-versionen (laddar `questions.js`, `logic.js`, `online.js`, `game.js`). Gamla lokala ändringar (senast körda frågor per dag, fotokrympning) hörde till gamla appen och följde inte med. Nya appen sparar senast körda frågor i `localStorage` (`stats.recentIds`).
@@ -35,7 +35,10 @@ Pushat till GitHub main som `24cb6d6` (vanlig push) och finns i `sammanslagning`
 ## Fler frågor och färre repriser (2026-12-23, pushat som `0185610`)
 
 - Frågebanken är utökad från 97 till 330 frågor. Film har nu även textfrågor. 25 nya bildfrågor använder egna SVG-teckningar (flaggor, stjärnbilder, synvillor, vägmärken med mera).
-- De 233 nya frågorna är bara stickprovskollade mot källor (åtta uppslag). Rätta i `questions.js` om något facit ser fel ut.
+- De 330 frågorna ligger på GitHub main.
+- **Faktagranskat 2026-12-24:** de 15 nya glidarfrågorna i Sverige (7) och Historia (8) är kollade mot källor: facit, spann, enhet och förklaring. Inga fel hittades, så `questions.js` och `?v=` är oförändrade.
+- Vättern (`sve-vattern`): källorna är oense om största djupet. Jönköpings kommun och Länsstyrelsen anger 128 m, SMHI anger 120 m. Facit 128 är kvar, och en gissning på 120 ger också full poäng.
+- Övriga nya frågor är bara stickprovskollade mot källor (åtta uppslag). Rätta i `questions.js` om något facit ser fel ut.
 - Orsaker till repriserna, utöver en liten bank: rum på egna enheter hade ingen historik alls, historiken rymde bara 48 frågor, avbrutna rundor sparades inte och repriser valdes slumpvis i stället för äldst först. Alla fyra är lagade i `logic.js` och `game.js`.
 - I rum gäller värdens historik. Firestore-reglerna är oförändrade.
 - Bildkällan visas först i facit, eftersom den avslöjade svaret på några frågor.
@@ -48,7 +51,7 @@ Pushat till GitHub main som `24cb6d6` (vanlig push) och finns i `sammanslagning`
 - Testat i emulatorn 2026-12-10 på den här datorn (firebase-tools 13, eftersom datorn har Java 17): 19 av 19 av spelets skrivningar och läsningar tillåts, 29 av 31 missbruksfall nekas, extratesterna 7 av 7. De två som släpps igenom är läsning av `players`, som rummet behöver.
 - **Steg B klart 2026-12-13** på `sammanslagning`: `firestore.rules` är byte för byte de publicerade reglerna. `rules-test/rules.test.mjs` (test.mjs + extra.mjs från planen, 50 fall) och `firebase.json` finns i repot. Emulatorn: gamla lokala regler 27 ok / 23 fel (16 av 19 av spelets egna anrop nekades), publicerade regler 50 ok / 0 fel. Testet förväntar nu att läsning och listning av `players` tillåts, eftersom rummet behöver det.
 - `online.js`: feltexten är nu "Rummet gick inte att öppna. Kolla reglerna i Firebase." i stället för att nämna 15 december.
-- På GitHub main är `firestore.rules` fortfarande den gamla filen med datumgräns tills `sammanslagning` pushas. Filen påverkar inget, det är konsolen som gäller.
+- `firestore.rules` på GitHub main är samma fil som i `sammanslagning`. Filen påverkar inget, det är konsolen som gäller.
 - Den gamla familjeappens samlingar (`points`, `custom`, `game/live` med flera) är stängda av de publicerade reglerna.
 
 ## Steg C klart 2026-12-13
